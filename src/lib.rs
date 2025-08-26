@@ -3,7 +3,7 @@
 use napi::bindgen_prelude::BigInt;
 use napi_derive::napi;
 
-use crate::types::space::{Grid, GridId, GridType, Space, SpaceId};
+use crate::types::space::{Grid, GridType, Space};
 
 pub mod types;
 
@@ -77,7 +77,7 @@ pub fn printSpace(space: Space) -> BigInt {
 
 #[allow(non_snake_case)]
 #[napi]
-pub fn getGrid(id: BigInt) -> Grid {
+pub fn getGrid(id: BigInt) -> Result<Grid, napi::Error> {
   println!("getGrid: id={:?}", id);
 
   let space = Space {
@@ -99,5 +99,5 @@ pub fn getGrid(id: BigInt) -> Grid {
 
   println!("grid={:?}", grid);
 
-  grid
+  Ok(grid)
 }
